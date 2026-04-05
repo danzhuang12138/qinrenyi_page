@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的网页</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url(''); /* 背景图片将在此处设置 */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+        
+        .title {
+            color: white;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .qr-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .qr-text {
+            color: #333;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.2em;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-label {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .instructions {
+            color: white;
+            margin-top: 15px;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题区域 -->
+    <div class="title">学习通</div>
+    
+    <!-- 二维码区域 -->
+    <div class="qr-container">
+        <img src="" alt="识别更多精彩" class="qr-code" id="qrCodeImage">
+        <div class="qr-text">扫描二维码了解更多信息</div>
+    </div>
+
+    <!-- 控制面板 -->
+    <div class="controls">
+        <!-- 二维码文件选择 -->
+        <div>
+            <input type="file" id="qrFileInput" class="file-input" accept="image/*">
+            <label for="qrFileInput" class="file-label">选择二维码图片</label>
+        </div>
+        
+        <!-- 背景文件选择 -->
+        <div>
+            <input type="file" id="bgFileInput" class="file-input" accept="image/*">
+            <label for="bgFileInput" class="file-label">选择背景图片</label>
+        </div>
+    </div>
+
+    <!-- 使用说明 -->
+    <div class="instructions">
+    
+    </div>
+
+    <script>
+        // 获取元素
+        const qrFileInput = document.getElementById('qrFileInput');
+        const qrCodeImage = document.getElementById('qrCodeImage');
+        const bgFileInput = document.getElementById('bgFileInput');
+        const body = document.body;
+        
+        // 监听二维码文件选择事件
+        qrFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    qrCodeImage.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // 监听背景文件选择事件
+        bgFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    body.style.backgroundImage = `url('${e.target.result}')`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
